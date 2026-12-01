@@ -1,0 +1,32 @@
+# Gizli bilgiler
+.env
+*.env.local
+
+# Çalışma verisi (veri tabanı, indirilen menüler, yüklenen fotoğraflar)
+data/
+*.db
+*.db-wal
+*.db-shm
+backups/
+
+# Gerçek menü PDF'leri (personel adları içerir) — testler yalnızca yerelde, dosya varsa çalışır
+backend/tests/fixtures/*.pdf
+
+# GitHub web yüklemesi için hazırlanan kopya
+github-yukleme/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Yerel araç ayarları (makineye özel yollar içerir)
+.claude/
+
+# Editör / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

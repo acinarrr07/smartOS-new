@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Yönetici Girişi · SmartOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <main class="login-wrap">
+    <form class="login-card" id="login" novalidate>
+      <a class="admin-brand" href="../index.html" id="brand"></a>
+      <div><h1 style="font-size:1.6rem">Yönetici girişi</h1><p class="muted small">Yalnızca yetkili yemekhane / proje ekibi içindir.</p></div>
+      <label class="f"><span>Kullanıcı adı</span><input id="u" name="username" autocomplete="username" required autofocus></label>
+      <label class="f"><span>Parola</span><input id="p" name="password" type="password" autocomplete="current-password" required></label>
+      <p class="form-error" id="err" role="alert" hidden></p>
+      <button class="btn btn-primary" type="submit">Giriş yap</button>
+      <p class="hint">Hesap oluşturmak için sunucuda: <code>python backend\manage.py create-admin &lt;kullanıcı&gt;</code></p>
+    </form>
+  </main>
+  <script src="../js/admin/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+/* SmartOS — tasarım değişkenleri */
+:root {
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --bg: #f6f1e8;
+  --surface: #fffdf8;
+  --surface-2: #efe7da;
+  --surface-3: #e6dccb;
+  --ink: #1f1c17;
+  --ink-2: #5a5247;
+  --ink-3: #8a8072;
+  --line: #e2d7c5;
+  --accent: #b44e2c;
+  --accent-ink: #ffffff;
+  --accent-soft: #f6e0d5;
+  --olive: #56653a;
+  --olive-soft: #e3e8d3;
+  --warn: #9a5b12;
+  --warn-soft: #f8e9cf;
+  --danger: #a3352a;
+  --danger-soft: #f7dcd7;
+  --info-soft: #dfe9ee;
+
+  --c-kcal: #b44e2c;
+  --c-protein: #2f6f82;
+  --c-carb: #c48a1c;
+  --c-fat: #a2513b;
+  --c-fiber: #56753a;
+  --c-salt: #6f5f8c;
+
+  --radius-s: 8px;
+  --radius: 14px;
+  --radius-l: 22px;
+  --shadow-1: 0 1px 2px rgba(40, 28, 10, .06), 0 2px 8px rgba(40, 28, 10, .05);
+  --shadow-2: 0 4px 12px rgba(40, 28, 10, .08), 0 18px 40px rgba(40, 28, 10, .10);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --gutter: 16px;
+  --maxw: 1200px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15130f;
+    --surface: #1f1c17;
+    --surface-2: #29251e;
+    --surface-3: #342f26;
+    --ink: #f3ede2;
+    --ink-2: #c2b8a8;
+    --ink-3: #91877a;
+    --line: #3a342a;
+    --accent: #e27b56;
+    --accent-ink: #1a120d;
+    --accent-soft: #3d2519;
+    --olive: #a9bb7f;
+    --olive-soft: #2c321f;
+    --warn: #e7ad5c;
+    --warn-soft: #3a2c15;
+    --danger: #ef8a7c;
+    --danger-soft: #3d1f1b;
+    --info-soft: #1f2c33;
+    --c-kcal: #e27b56;
+    --c-protein: #6db6cc;
+    --c-carb: #e3b553;
+    --c-fat: #d8846c;
+    --c-fiber: #9cbf74;
+    --c-salt: #ad9ccc;
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, .4);
+    --shadow-2: 0 10px 30px rgba(0, 0, 0, .45);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #15130f;
+  --surface: #1f1c17;
+  --surface-2: #29251e;
+  --surface-3: #342f26;
+  --ink: #f3ede2;
+  --ink-2: #c2b8a8;
+  --ink-3: #91877a;
+  --line: #3a342a;
+  --accent: #e27b56;
+  --accent-ink: #1a120d;
+  --accent-soft: #3d2519;
+  --olive: #a9bb7f;
+  --olive-soft: #2c321f;
+  --warn: #e7ad5c;
+  --warn-soft: #3a2c15;
+  --danger: #ef8a7c;
+  --danger-soft: #3d1f1b;
+  --info-soft: #1f2c33;
+  --c-kcal: #e27b56;
+  --c-protein: #6db6cc;
+  --c-carb: #e3b553;
+  --c-fat: #d8846c;
+  --c-fiber: #9cbf74;
+  --c-salt: #ad9ccc;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow-2: 0 10px 30px rgba(0, 0, 0, .45);
+  color-scheme: dark;
+}
