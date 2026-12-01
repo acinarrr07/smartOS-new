@@ -284,5 +284,30 @@ SMG.SAMPLE = (function () {
     ['mercimek-corbasi', 'tavuklu-sebzeli-makarna', 'sebzeli-turlu', 'mevsim-salata', 'sutlac']
   ];
 
+  // Temsilî fotoğraflar: Wikimedia Commons, serbest lisanslı. Yemekhanede çekilen fotoğraflar geldikçe
+  // ilgili satır source: 'cafeteria' olacak şekilde değiştirilir. [çeken, lisans, lisans bağlantısı, kaynak sayfa]
+  const PHOTOS = {
+    'bulgur-pilavi': ['E4024', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Bulgur_pilav%C4%B1_(tel_sehriyeli).jpg'],
+    'cacik': ['Rainer Zenz', 'CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/', 'https://commons.wikimedia.org/wiki/File:Cacik-1.jpg'],
+    'domates-corbasi': ['E4024', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Tomato_soup,_Turkish_style.jpg'],
+    'domates-soslu-makarna': ['HaJunkiyada', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Spaghetti_with_Tomato_Sauce.jpg'],
+    'et-yahnisi': ['E4024', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Tas_kebab%C4%B1.jpg'],
+    'ezogelin-corbasi': ['E4024', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Ezogelin.jpg'],
+    'irmik-helvasi': ['E4024', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Irmik_helvas%C4%B1_(two_of).jpg'],
+    'karniyarik': ['E4024', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:KARNIYARIK_in_Ankara.jpg'],
+    'kuru-fasulye': ['Miansari66', 'CC0', 'https://creativecommons.org/publicdomain/zero/1.0/', 'https://commons.wikimedia.org/wiki/File:Kuru_Fasulye...JPG'],
+    'mercimek-corbasi': ['E4024', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Mercimek_%C3%A7orbas%C4%B1.jpg'],
+    'mercimek-koftesi': ['E4024', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Mercimek_k%C3%B6ftesi.jpg'],
+    'mevsim-salata': ['E4024', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Mevsim_salata.jpg'],
+    'sebzeli-turlu': ['E4024', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:T%C3%BCrl%C3%BC_and_parsley.jpg'],
+    'sehriyeli-pirinc-pilavi': ['E4024', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Orzo_pilav_from_Turkey.jpg'],
+    'sutlac': ['E4024', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:S%C3%BCtla%C3%A7_(Turkish_rice_pudding).jpeg'],
+    'yayla-corbasi': ['E4024', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Yayla_%C3%A7orbas%C4%B1.jpg']
+  };
+  dishes.forEach(d => {
+    const p = PHOTOS[d.slug];
+    if (p) d.photo = { url: 'assets/photos/' + d.slug + '.jpg', source: 'representative', credit: p[0], license: p[1], licenseUrl: p[2], sourceUrl: p[3], sourceName: 'Wikimedia Commons' };
+  });
+
   return { ingredients, dishes, weekTemplate };
 })();
