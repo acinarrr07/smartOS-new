@@ -28,7 +28,9 @@ log = logging.getLogger("smg")
 CSP = ("default-src 'self'; script-src 'self'; "
        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
        "font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; "
-       "connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
+       # Yemek yorumları: Google Form'a gönderim ve yayınlanmış e-tablodan okuma
+       "connect-src 'self' https://docs.google.com https://*.googleusercontent.com; "
+       "frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
 
 
 def _setup_logging(settings: Settings) -> None:
