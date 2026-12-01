@@ -148,6 +148,14 @@ SMG.ui = (function () {
     return placeholderSVG(dish) + `<span class="photo-tag">${esc(t('card.photoPending'))}</span>`;
   }
 
+  // Lisans gereği: fotoğrafı çeken, lisans ve kaynak bağlantısı (yalnızca kaynağı belli fotoğraflarda)
+  function photoCredit(dish) {
+    const p = dish.photo;
+    if (!p || !p.credit) return '';
+    const link = (href, text) => href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
+    return `<p class="photo-credit">${esc(t('photo.credit'))}: ${link(p.sourceUrl, p.credit)}${p.license ? ' · ' + link(p.licenseUrl, p.license) : ''}${p.sourceName ? ' · ' + esc(p.sourceName) : ''}</p>`;
+  }
+
   /* ---------- Etiketler ---------- */
   function dietBadges(dish, opts = {}) {
     const c = dish.calc, out = [];
@@ -345,6 +353,6 @@ SMG.ui = (function () {
     }).join('')}</div>`;
   }
 
-  return { esc, ICON, setInfo, header, footer, sampleBanner, dishVisual, dietBadges, allergenLine, card, emptyState,
+  return { esc, ICON, setInfo, header, footer, sampleBanner, dishVisual, photoCredit, dietBadges, allergenLine, card, emptyState,
     filterBar, filterStatus, loadFilters, emptyFilters, activeCount, nutrientBars, macroDonut, nutrientCells, fmtN };
 })();
