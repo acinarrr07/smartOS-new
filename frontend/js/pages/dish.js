@@ -96,7 +96,7 @@
     main.innerHTML = `
       ${backLink()}
       <div class="dish-hero">
-        <div class="dish-photo rise">${ui.dishVisual(dish)}</div>
+        <div class="rise"><div class="dish-photo">${ui.dishVisual(dish)}</div>${ui.photoCredit(dish)}</div>
         <div class="dish-info rise" style="animation-delay:80ms">
           <span class="eyebrow">${esc(t('cat.' + dish.category))}</span>
           <h1>${esc(name)}</h1>
@@ -113,7 +113,9 @@
         ${ingredients}
         ${allergens}
       </div>
-      <div class="section">${recipe}</div>`;
+      <div class="section">${recipe}</div>
+      <div class="section" id="comments"></div>`;
+    if (SMG.comments && dish.slug) SMG.comments.mount(document.getElementById('comments'), dish.slug);
   }
 
   function boot() { ui.header(null); ui.footer(); render(); }
