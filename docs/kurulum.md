@@ -122,9 +122,11 @@ Token dosyada kalır, git'e girmez, log'lara ve API yanıtlarına yazılmaz. Ki�
 
 ## 7. Sunucusuz önizleme
 
-`frontend/index.html` dosyasına çift tıklanırsa uygulama **çevrimdışı önizleme** modunda açılır:
-veriler `frontend/js/data/sample-data.js` dosyasından gelir ve anket yanıtları yalnızca o tarayıcıda saklanır.
-Sayfadaki bildirim ve alt bilgi hangi modda olunduğunu gösterir.
+`frontend/index.html` dosyasına çift tıklanırsa veya site GitHub Pages'ten açılırsa uygulama sunucusuz çalışır:
+haftalık menü `frontend/js/data/menu-data.js`, ortak yemekler `frontend/js/data/sample-data.js` dosyasından gelir.
+
+**Canlı sitede haftayı değiştirmek için** yalnızca `menu-data.js` düzenlenir: `weekStart`, `weekEnd` ve `days` yeni PDF'e
+göre yazılır, tanımsız yemekler `dishes` listesine eklenir. Hafta bitince site kendiliğinden "eski menü" uyarısı gösterir.
 
 ## 8. Dosya konumları
 
