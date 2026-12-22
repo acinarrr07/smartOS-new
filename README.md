@@ -28,7 +28,7 @@ vegan / vejetaryen / glutensiz uygunluğunu Türkçe ve İngilizce sunar.
 | 3 | Backend (FastAPI) + veri tabanı (SQLite) | ✅ |
 | 4 | OBS entegrasyonu + PDF ayrıştırma | 🟡 PDF okuma çalışıyor (gerçek 23–27.11.2026 menüsü, 30/30 kalem). OBS API'si oturumsuz isteğe **HTTP 401** dönüyor; istemci hazır, **resmî token bekleniyor**. O zamana kadar PDF panelden yükleniyor. OCR yok |
 | 5 | Yemek eşleştirme | ✅ |
-| 6 | Besin değerleri ve alerjenler | ✅ Motor tamam · **veri girişi ekipte:** 25 gerçek yemeğin malzeme ve TürKomp değerleri girilmedi |
+| 6 | Besin değerleri ve alerjenler | ✅ Motor tamam · canlı sitede 21–25.12.2026 menüsünün 25 yemeği **tahmini** malzeme ve yaklaşık değerlerle girildi · 🟡 TürKomp ve yemekhane reçetesiyle doğrulanmadı |
 | 7 | Fotoğraf sistemi | ✅ Sistem tamam · **fotoğraflar ekipte** |
 | 8 | Yönetici paneli | ✅ |
 | 9 | Test | ✅ Yazılım testleri (45 otomatik test, tarayıcı testleri, performans) · 🟡 **20 kişilik kullanıcı testi sonuçları girilmedi** |
@@ -74,7 +74,7 @@ macOS / Linux'ta `backend\.venv\Scripts\python` yerine `backend/.venv/bin/python
 ## Proje yapısı
 
 ```
-frontend/            HTML sayfaları, css/, js/ (pages/, admin/, data/sample-data.js), assets/
+frontend/            HTML sayfaları, css/, js/ (pages/, admin/, data/menu-data.js = yayındaki haftalık menü, data/sample-data.js = örnek veri), assets/
 backend/app/         FastAPI uygulaması
   api/               public.py (herkese açık), admin.py (yönetici)
   services/          nutrition, catalog, pdf_menu, matching, menu_import, obs_client, auth, admin_ops, feedback
@@ -90,7 +90,8 @@ data/  backups/      çalışma verisi ve yedekler — git dışında
 
 - Tarifler **tahminidir**; yemekhanenin gerçek reçetesi değildir ve sitede bu açıkça yazar.
 - Besin değerleri çiğ malzeme gramajlarından hesaplanan **tahminlerdir**. Bilinmeyen değer gösterilmez, uydurulmaz.
-- Örnek veriler ayrı işaretlidir ve gerçek menülere bağlanmaz.
+- Sunucuda örnek veriler ayrı işaretlidir ve gerçek menülere bağlanmaz. Canlı (statik) sitede menü adları ve günler gerçek
+  listeden gelir; yemek içerikleri tahminidir ve sitede böyle yazar.
 - “Glutensiz” yalnızca çapraz bulaşma kontrolü onaylandığında yazılır.
 - Temsilî görseller ve AI ile iyileştirilmiş fotoğraflar sitede açıkça etiketlenir.
 
