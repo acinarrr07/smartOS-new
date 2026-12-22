@@ -3,7 +3,7 @@
   const { t } = SMG.i18n;
   const ui = SMG.ui, N = SMG.nutrition;
   const filters = ui.loadFilters();
-  let menu, dishes, today, isWeekend, tray;
+  let menu, dishes, today, isWeekend, tray, stale;
 
   function isToday() { return today && today.date === SMG.api.iso(new Date()); }
   function trayKey() { return 'smg.tray.' + today.date; }
@@ -39,7 +39,7 @@
             <span>${ui.ICON.calendar}${ui.esc(dateStr)}</span>
             <span>${ui.ICON.pin}${ui.esc(t('site.university'))}</span>
           </div>
-          ${isWeekend ? `<p class="muted">${ui.esc(t('home.weekend.text'))}</p>` : (!isToday() ? `<p class="muted">${ui.esc(t('home.noMenuToday'))}</p>` : '')}
+          ${isWeekend ? `<p class="muted">${ui.esc(t(stale ? 'home.weekend.stale' : 'home.weekend.text'))}</p>` : (!isToday() ? `<p class="muted">${ui.esc(t('home.noMenuToday'))}</p>` : '')}
           <div class="hero-actions"><a class="btn btn-primary" href="week.html">${ui.ICON.calendar}${ui.esc(t('home.toWeek'))}</a></div>
         </div>
         ${ui.sampleBanner()}
@@ -130,7 +130,7 @@
 
   Promise.all([SMG.api.getWeekMenu(), SMG.api.getDishes(), SMG.api.getInfo()]).then(([m, ds, info]) => {
     ui.setInfo(info);
-    menu = m; dishes = ds || [];
+    menu = m; dishes = ds || []; stale = info.stale;
     if (!menu) { bootEmpty('menu.none'); SMG.i18n.onChange(() => bootEmpty('menu.none')); return; }
     const wd = new Date().getDay();
     isWeekend = wd === 0 || wd === 6;
