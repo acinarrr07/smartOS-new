@@ -76,7 +76,7 @@ SMG.ui = (function () {
   // Veri durumu (api.getInfo sonucu); sayfalar açılışta setInfo ile bildirir
   let info = { mode: 'local', sample: true, stale: false };
   function setInfo(i) { info = i; }
-  function dataStatusKey() { return info.mode === 'local' ? 'footer.data.local' : info.sample ? 'footer.data.sample' : 'footer.data.real'; }
+  function dataStatusKey() { return info.mode === 'local' ? (info.sample ? 'footer.data.local' : 'footer.data.menu') : info.sample ? 'footer.data.sample' : 'footer.data.real'; }
 
   function footer() {
     const el = document.getElementById('site-footer');
@@ -94,7 +94,7 @@ SMG.ui = (function () {
   // Veri durumu bildirimi: örnek veri ve/veya eski menü
   function sampleBanner() {
     const out = [];
-    if (info.mode === 'local') out.push(`<div class="notice">${ICON.info}<span>${esc(t('sample.banner.local'))}</span></div>`);
+    if (info.mode === 'local') out.push(`<div class="notice">${ICON.info}<span>${esc(t(info.sample ? 'sample.banner.local' : 'menu.banner'))}</span></div>`);
     else if (info.sample) out.push(`<div class="notice">${ICON.info}<span>${esc(t('sample.banner.server'))}</span></div>`);
     if (info.stale) out.push(`<div class="notice warn">${ICON.alert}<span>${esc(t('stale.banner'))}</span></div>`);
     return out.join('');

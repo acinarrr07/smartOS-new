@@ -1,7 +1,8 @@
 /*
  * Veri erişim katmanı.
  *  - mode 'server': sayfa FastAPI tarafından sunuluyorsa veriler /api/public/* uçlarından gelir.
- *  - mode 'local' : sunucu yoksa (file:// veya statik sunucu) js/data/sample-data.js kullanılır.
+ *  - mode 'local' : sunucu yoksa (file:// veya statik sunucu) js/data/menu-data.js içindeki gerçek haftalık menü,
+ *    o dosya yoksa js/data/sample-data.js içindeki örnek menü kullanılır.
  * Sayfa kodları hangi modda olduğunu bilmek zorunda değildir; tüm fonksiyonlar Promise döndürür.
  */
 window.SMG = window.SMG || {};
@@ -66,9 +67,21 @@ SMG.api = (function () {
   let localCache = null;
   function local() {
     if (localCache) return localCache;
-    const db = SMG.SAMPLE;
-    const dishes = db.dishes.map(d => Object.assign({ isSample: true, photo: null }, d, { calc: SMG.nutrition.compute(d, db.ingredients) }));
+    const db = SMG.SAMPLE, real = SMG.MENU;
+    const ingredients = Object.assign({}, db.ingredients, real ? real.ingredients : {});
+    const onMenu = new Set(real ? real.days.flat() : []); // gerçek menüde geçen ortak yemek "örnek" sayılmaz
+    const dishes = (real ? real.dishes : []).concat(db.dishes)
+      .map(d => Object.assign({ isSample: !onMenu.has(d.slug), photo: null }, d, { calc: SMG.nutrition.compute(d, ingredients) }));
     const bySlug = Object.fromEntries(dishes.map(d => [d.slug, d]));
+    if (real) {
+      const start = parseISO(real.weekStart);
+      const days = real.days.map((slugs, i) => ({
+        date: iso(new Date(start.getFullYear(), start.getMonth(), start.getDate() + i)),
+        items: slugs.map((s, pos) => ({ position: pos + 1, matchStatus: 'exact', dish: bySlug[s] }))
+      }));
+      localCache = { dishes, bySlug, menu: { title: 'Haftalık menü', source: 'manual_upload', stale: iso(new Date()) > real.weekEnd, weekStart: real.weekStart, weekEnd: real.weekEnd, days } };
+      return localCache;
+    }
     const monday = anchorMonday(new Date());
     const days = db.weekTemplate.map((slugs, i) => {
       const date = new Date(monday); date.setDate(monday.getDate() + i);

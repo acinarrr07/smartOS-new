@@ -50,8 +50,9 @@ SMG.nutrition = (function () {
     // Diyet
     const unknownIngredient = rows.some(r => !r.ing);
     const diets = rows.map(r => (r.ing ? r.ing.diet : 'unknown'));
-    const vegan = hasRecipe && !unknownIngredient && diets.every(d => d === 'plant');
-    const vegetarian = hasRecipe && !unknownIngredient && diets.every(d => d === 'plant' || d === 'dairy_egg_honey');
+    // dietVaries: içeriği günlük değişen yemek (ör. salata büfesi) kesin diyet etiketi almaz
+    const vegan = hasRecipe && !dish.dietVaries && !unknownIngredient && diets.every(d => d === 'plant');
+    const vegetarian = hasRecipe && !dish.dietVaries && !unknownIngredient && diets.every(d => d === 'plant' || d === 'dairy_egg_honey');
     const noGlutenIngredients = hasRecipe && !unknownIngredient &&
       rows.every(r => r.ing.gluten === 'none') && !allergenMap.gluten;
     const glutenFreeVerified = noGlutenIngredients && !!dish.crossContactVerified;
